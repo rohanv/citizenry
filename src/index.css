@@ -1,0 +1,1057 @@
+@import "@fontsource-variable/outfit";
+@import "@fontsource-variable/fraunces/wght.css";
+@import "@fontsource-variable/fraunces/wght-italic.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
+  --color-paper: #f4f0e8;
+  --color-paper-2: #e8e2d6;
+  --color-ink: #1c1915;
+  --color-mist: #6f685f;
+  --color-line: #e4ddd0;
+  --color-sea: #1f6f6a;
+  --color-sea-soft: #e6f1ef;
+  --color-elevated: #ffffff;
+  --color-glass: rgb(255 255 255 / 0.7);
+  --color-chip-mix: #ffffff;
+  --color-status-reported: #efece6;
+  --color-status-reported-fg: #1c1915;
+  --color-status-acknowledged: #e4eef3;
+  --color-status-acknowledged-fg: #1a4660;
+  --color-status-progress: #e5f2ea;
+  --color-status-progress-fg: #14573a;
+  --color-status-scheduled: #f4eee2;
+  --color-status-scheduled-fg: #6d4d12;
+  --color-status-resolved: #e3f3ea;
+  --color-status-resolved-fg: #0f6a40;
+  --shadow-panel: 0 18px 50px rgb(0 0 0 / 0.28), 0 2px 10px rgb(0 0 0 / 0.12);
+}
+
+:root {
+  --background: #f4f0e8;
+  --foreground: #1c1915;
+  --primary: #1c1915;
+  --primary-foreground: #f7f4ee;
+  --secondary: #ebe6dc;
+  --secondary-foreground: #1c1915;
+  --muted: #ebe6dc;
+  --muted-foreground: #6f685f;
+  --accent: #e6f1ef;
+  --accent-foreground: #1c1915;
+  --destructive: #9f1239;
+  --border: #e4ddd0;
+  --input: #e4ddd0;
+  --ring: #1f6f6a;
+  --radius: 0.9rem;
+  color-scheme: light;
+}
+
+/* Night edition — warm charcoal glass; UI tracks map lightPreset. */
+html[data-ui-theme="night"] {
+  --color-paper: #14171d;
+  --color-paper-2: #1c2028;
+  --color-ink: #f0ebe3;
+  --color-mist: #9a948a;
+  --color-line: rgb(255 255 255 / 0.12);
+  --color-sea: #4db8b0;
+  --color-sea-soft: rgb(77 184 176 / 0.16);
+  --color-elevated: #252a33;
+  --color-glass: rgb(255 255 255 / 0.12);
+  --color-chip-mix: #1c2028;
+  --color-status-reported: #2a2d33;
+  --color-status-reported-fg: #e8e4dc;
+  --color-status-acknowledged: #1a2c36;
+  --color-status-acknowledged-fg: #9ec5d8;
+  --color-status-progress: #1a2e24;
+  --color-status-progress-fg: #8fd4a8;
+  --color-status-scheduled: #2e2818;
+  --color-status-scheduled-fg: #e0c68a;
+  --color-status-resolved: #152e24;
+  --color-status-resolved-fg: #7dcca0;
+  --shadow-panel: 0 18px 50px rgb(0 0 0 / 0.55), 0 2px 12px rgb(0 0 0 / 0.4);
+
+  --background: #14171d;
+  --foreground: #f0ebe3;
+  --primary: #f0ebe3;
+  --primary-foreground: #14171d;
+  --secondary: #1c2028;
+  --secondary-foreground: #f0ebe3;
+  --muted: #1c2028;
+  --muted-foreground: #9a948a;
+  --accent: rgb(77 184 176 / 0.16);
+  --accent-foreground: #f0ebe3;
+  --border: rgb(255 255 255 / 0.12);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: #4db8b0;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: #0c0e12;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: #c9e4e1;
+  }
+
+  html[data-ui-theme="night"] ::selection {
+    background: rgb(77 184 176 / 0.35);
+  }
+}
+
+.vignette {
+  background:
+    linear-gradient(to bottom, rgb(8 10 14 / 0.5), rgb(8 10 14 / 0) 132px),
+    linear-gradient(to top, rgb(8 10 14 / 0.38), rgb(8 10 14 / 0) 120px);
+}
+
+.panel-scroll {
+  overscroll-behavior: contain;
+  /* Reserve the scrollbar's width so a classic scrollbar ("Show scroll bars:
+     Always", or a mouse attached) appearing never changes the content width. */
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(28 25 21 / 0.28) transparent;
+}
+
+html[data-ui-theme="night"] .panel-scroll {
+  scrollbar-color: rgb(240 235 227 / 0.28) transparent;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.map-ui {
+  color-scheme: light;
+}
+
+html[data-ui-theme="night"] .map-ui {
+  color-scheme: dark;
+}
+
+/* Soft chrome color ease when Light/Dark flips (map itself is untouched). */
+.map-ui > *,
+.map-ui .ui-chrome {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-ui > *,
+  .map-ui .ui-chrome {
+    transition: none;
+  }
+}
+
+.animate-rise {
+  animation: rise 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.marker-hit {
+  --ring: var(--accent);
+  position: relative;
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  filter: none;
+}
+
+.marker-hit.sev-high {
+  --ring: color-mix(in srgb, var(--accent) 42%, #ff3b30);
+}
+
+.marker-hit.sev-low {
+  --ring: color-mix(in srgb, var(--accent) 58%, #8b919c);
+}
+
+.marker-hit .pulse {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ring);
+  opacity: 0;
+  animation: marker-arc 2.8s cubic-bezier(0.15, 0.55, 0.25, 1) infinite;
+  animation-delay: var(--delay, 0s);
+  pointer-events: none;
+}
+
+.marker-hit .pulse.b {
+  animation-delay: calc(var(--delay, 0s) + 1.4s);
+}
+
+.marker-hit .core {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: 999px;
+  /* Warm cream glass — a touch darker than paper, map peeks through. */
+  background: rgb(228 220 204 / 0.72);
+  color: transparent;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--ring) 85%, #1c1915),
+    0 8px 18px rgb(0 0 0 / 0.3);
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.marker-hit .core img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.marker-hit:hover .core,
+.marker-hit.is-selected .core {
+  transform: scale(1.1) translateY(-2px);
+}
+
+.marker-hit.is-selected .core {
+  box-shadow:
+    0 0 0 2.5px var(--ring),
+    0 0 0 8px color-mix(in srgb, var(--ring) 34%, transparent),
+    0 10px 22px rgb(0 0 0 / 0.48),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+
+.marker-hit .tip {
+  position: absolute;
+  bottom: calc(100% - 2px);
+  left: 50%;
+  z-index: 2;
+  max-width: 11rem;
+  translate: -50% 4px;
+  border-radius: 999px;
+  background: rgb(244 240 232 / 0.96);
+  color: #1c1915;
+  padding: 4px 8px;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.22);
+  transition: opacity 140ms ease, translate 140ms ease;
+}
+
+.marker-hit:hover .tip,
+.marker-hit:focus-visible .tip {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+@keyframes marker-arc {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70% {
+    opacity: 0.18;
+  }
+  100% {
+    transform: scale(2.05);
+    opacity: 0;
+  }
+}
+
+.marker-hit.is-arriving .core {
+  animation: marker-arrive 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.marker-hit.is-resolving {
+  animation: marker-leave 2.4s ease both;
+}
+
+.marker-hit.is-recent .pulse {
+  animation-duration: 3.6s;
+}
+
+.marker-hit.is-spoken .core {
+  box-shadow:
+    0 0 0 2.5px var(--color-sea),
+    0 0 0 8px color-mix(in srgb, var(--color-sea) 35%, transparent),
+    0 8px 18px rgb(0 0 0 / 0.3);
+}
+
+.marker-hit.is-older {
+  opacity: 0.58;
+  transition: opacity 420ms ease;
+}
+
+.marker-hit.is-related .core {
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--color-sea) 70%, white),
+    0 8px 18px rgb(0 0 0 / 0.3);
+}
+
+.hotspot-pulse {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-sea) 55%, transparent);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-sea) 18%, transparent);
+  animation: marker-arrive 1.6s ease both;
+}
+
+.cluster-hit {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  background: #16181c;
+  color: #f5f7fa;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  transition:
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 420ms ease,
+    width 420ms ease,
+    height 420ms ease;
+}
+
+.cluster-hit:hover {
+  transform: scale(1.06);
+}
+
+/* Stacked markers: reports whose discs would cover each other on screen. */
+.marker-hit .stack-rim {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  border-radius: 999px;
+  background: rgb(228 220 204 / 0.58);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--rim) 80%, #1c1915),
+    0 6px 14px rgb(0 0 0 / 0.24);
+  transform: translate(calc(var(--depth) * 5px), calc(var(--depth) * -6px))
+    scale(calc(1 - var(--depth) * 0.05));
+  pointer-events: none;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.marker-hit.is-stacked:hover .stack-rim,
+.marker-hit.is-stacked:focus-visible .stack-rim {
+  transform: translate(calc(var(--depth) * 8px), calc(var(--depth) * -9px))
+    scale(calc(1 - var(--depth) * 0.05));
+}
+
+.marker-hit .stack-badge {
+  position: absolute;
+  top: 3px;
+  right: 1px;
+  z-index: 3;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: #16181c;
+  color: #f5f7fa;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 21px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  text-align: center;
+  box-shadow:
+    0 0 0 1.5px var(--ring),
+    0 4px 10px rgb(0 0 0 / 0.35);
+  pointer-events: none;
+  transition: transform 180ms ease;
+}
+
+.marker-hit.is-stacked:hover .stack-badge,
+.marker-hit.is-stacked.is-selected .stack-badge {
+  transform: translateY(-3px);
+}
+
+.marker-hit:focus-visible {
+  outline: none;
+}
+
+.marker-hit:focus-visible .core {
+  outline: 2px solid var(--color-sea);
+  outline-offset: 3px;
+}
+
+/* Fan-out of a stack: arc (2–3) or ring (4+) with leader lines to true positions. */
+.marker-fan {
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+.marker-fan__scrim {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(
+    closest-side,
+    rgb(12 14 18 / 0.34),
+    rgb(12 14 18 / 0.14) 68%,
+    transparent
+  );
+  pointer-events: none;
+  animation: fan-fade 220ms ease both;
+}
+
+html[data-ui-theme="day"] .marker-fan__scrim {
+  background: radial-gradient(
+    closest-side,
+    rgb(244 240 232 / 0.62),
+    rgb(244 240 232 / 0.24) 68%,
+    transparent
+  );
+}
+
+.marker-fan__leaders {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.marker-fan__leaders line {
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.9;
+  animation: fan-fade 260ms ease 90ms both;
+}
+
+.marker-fan__dot {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--dot);
+  box-shadow:
+    0 0 0 2px rgb(255 255 255 / 0.92),
+    0 2px 6px rgb(0 0 0 / 0.4);
+  transform: translate(var(--tx), var(--ty));
+  pointer-events: none;
+}
+
+.marker-fan__item {
+  position: absolute;
+  left: -36px;
+  top: -36px;
+  width: 72px;
+  height: 72px;
+  transform: translate(var(--fx), var(--fy));
+  animation: fan-out 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 30ms);
+}
+
+.marker-fan__item:hover,
+.marker-fan__item:focus-within {
+  z-index: 2;
+}
+
+@keyframes fan-out {
+  from {
+    transform: translate(var(--tx), var(--ty)) scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: translate(var(--fx), var(--fy)) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fan-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker-fan__item,
+  .marker-fan__scrim,
+  .marker-fan__leaders line {
+    animation: none !important;
+  }
+  .marker-hit .stack-rim,
+  .marker-hit .stack-badge {
+    transition: none;
+  }
+}
+
+.mapboxgl-ctrl-bottom-right {
+  right: 12px !important;
+  bottom: 12px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.mapboxgl-ctrl-group {
+  background: color-mix(in srgb, var(--color-paper) 94%, transparent) !important;
+  border: 1px solid var(--color-glass) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-panel);
+}
+
+.mapboxgl-ctrl-group button {
+  width: 36px !important;
+  height: 36px !important;
+}
+
+.mapboxgl-ctrl-group button + button {
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent) !important;
+}
+
+.mapboxgl-ctrl-attrib {
+  background: rgb(12 14 18 / 0.72) !important;
+  color: rgb(244 240 232 / 0.84) !important;
+  border-radius: 8px !important;
+}
+
+.mapboxgl-ctrl-attrib a {
+  color: rgb(244 240 232 / 0.95) !important;
+}
+
+@media (max-width: 767px) {
+  .mapboxgl-ctrl-bottom-right {
+    bottom: 4.6rem !important;
+  }
+}
+
+.map-shell.has-sheet .mapboxgl-ctrl-bottom-right {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* Search place bearings — light-green marker; opacity fades via React (in → hold → out). */
+.search-pulse-marker {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.search-pulse-marker__core {
+  position: absolute;
+  inset: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 999px;
+  background: #34d399;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.95),
+    0 0 18px rgba(52, 211, 153, 0.65),
+    0 4px 14px rgba(16, 185, 129, 0.4);
+}
+
+.search-pulse-marker__ring {
+  position: absolute;
+  inset: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 999px;
+  border: 2px solid rgba(52, 211, 153, 0.75);
+  /* Single soft bloom on appear; overall fade is parent opacity. */
+  animation: search-highlight-bloom 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.search-pulse-marker__ring--delayed {
+  animation-delay: 0.12s;
+}
+
+@keyframes search-highlight-bloom {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-pulse-marker__ring {
+    animation: none;
+    opacity: 0.35;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes marker-arrive {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes marker-leave {
+  from { opacity: 1; }
+  to { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise,
+  .marker-hit .pulse,
+  .marker-hit.is-arriving .core,
+  .marker-hit.is-resolving,
+  .hotspot-pulse,
+  .cluster-hit {
+    animation: none !important;
+    transition: none;
+  }
+
+  .marker-hit.is-resolving {
+    opacity: 0.55;
+  }
+
+  .marker-hit.is-older,
+  [data-timeline] button {
+    transition: none;
+  }
+}
+
+/* ── Legend category icons — Airbnb-soft hover + cinematic click scenes ── */
+/* Scenes are driven by Web Animations (src/components/legend); CSS only lays
+   out the layers and handles hover + reduced motion. */
+
+.legend-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  transform-origin: 50% 60%;
+  transform: scale(1);
+  transition: transform 260ms cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+.group\/chip:hover .legend-icon:not(.is-animating),
+.group\/chip:focus-visible .legend-icon:not(.is-animating) {
+  transform: scale(1.1);
+}
+
+.group\/chip:active .legend-icon:not(.is-animating) {
+  transform: scale(1.03);
+  transition-duration: 90ms;
+}
+
+/* Per-icon baseline/scale fit (see legendIconFitStyle). Wraps the rest icon and its clip alike. */
+.legend-icon-fit {
+  display: grid;
+  place-items: center;
+}
+
+.legend-icon.is-animating {
+  transform: scale(1.06);
+  transition-duration: 200ms;
+  z-index: 2;
+}
+
+/* Keep video delights near idle icon scale; canvas keys out the black plate. */
+.legend-icon.is-animating:has(canvas) {
+  transform: scale(1.08);
+}
+
+.lg-scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+}
+
+.lg-scene {
+  position: relative;
+  display: block;
+  /* Legend chips default to 56px (size-14). The animation lab sets --lg-size. */
+  width: var(--lg-size, 3.5rem);
+  height: var(--lg-size, 3.5rem);
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Hold clips match the idle icon box (size-[62px]) and keep the idle/hover scale,
+   so the landing frame lines up with the static icon exactly. */
+.lg-scene.lg-scene--hold {
+  width: var(--lg-size, 62px);
+  height: var(--lg-size, 62px);
+}
+
+.lg-scene .lg-layer,
+.lg-scene .lg-rig,
+.lg-scene .lg-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.lg-scene .lg-rig {
+  display: block;
+}
+
+.lg-scene .lg-layer {
+  object-fit: contain;
+  will-change: transform, opacity, filter;
+}
+
+.lg-scene svg * {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+.legend-icon--pulse {
+  animation: legend-pulse 360ms ease-in-out both;
+}
+
+@keyframes legend-pulse {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 0.45; }
+}
+
+
+/* ground plate stripped from PNG assets */
+
+@media (prefers-reduced-motion: reduce) {
+  .legend-icon,
+  .legend-icon.is-animating {
+    transition: none;
+    transform: none;
+  }
+
+  .group\/chip:hover .legend-icon:not(.is-animating),
+  .group\/chip:focus-visible .legend-icon:not(.is-animating),
+  .group\/chip:active .legend-icon:not(.is-animating) {
+    transform: none;
+  }
+}
+
+/* Animation lab — the stage must not clip parts the scene launches. */
+html:has(.lab-page),
+html:has(.lab-page) body,
+html:has(.lab-page) #root {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+}
+
+html:has(.lab-page) body {
+  background: var(--color-paper);
+}
+
+.lab-page,
+.lab-stage,
+.lab-stage-frame {
+  overflow: visible;
+}
+
+.lab-progress {
+  animation-name: lab-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes lab-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+
+/* Time control: liquid pill. The leading edge springs ahead, the trailing edge follows. */
+.time-pill {
+  --lead: 260ms cubic-bezier(0.3, 1.45, 0.55, 1);
+  --trail: 420ms cubic-bezier(0.32, 0.72, 0, 1);
+  transition: left var(--trail), right var(--lead), box-shadow 200ms ease;
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.04),
+    0 1px 2px rgb(28 25 21 / 0.16),
+    0 3px 8px -1px rgb(28 25 21 / 0.12),
+    0 8px 18px -6px rgb(28 25 21 / 0.14),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+/* Recessed track: a soft inner shadow at the top and a hairline highlight below. */
+.time-track {
+  box-shadow:
+    inset 0 1px 2px rgb(28 25 21 / 0.1),
+    inset 0 0 0 0.5px rgb(28 25 21 / 0.03),
+    0 1px 0 rgb(255 255 255 / 0.7);
+}
+.time-pill[data-dir='left'] {
+  transition: left var(--lead), right var(--trail), box-shadow 200ms ease;
+}
+.time-pill[data-dragging] {
+  transition: left 120ms ease-out, right 120ms ease-out;
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.05),
+    0 2px 4px rgb(28 25 21 / 0.18),
+    0 6px 14px -2px rgb(28 25 21 / 0.16),
+    0 14px 26px -8px rgb(28 25 21 / 0.2),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+.time-pill-glint {
+  background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.9) 50%, transparent 80%);
+  background-size: 220% 100%;
+  animation: time-pill-glint 520ms ease-out both;
+}
+.time-pill[data-dir='left'] .time-pill-glint {
+  animation-name: time-pill-glint-left;
+}
+@keyframes time-pill-glint-left {
+  from { background-position: -20% 0; opacity: 1; }
+  to { background-position: 120% 0; opacity: 0; }
+}
+@keyframes time-pill-glint {
+  from { background-position: 120% 0; opacity: 1; }
+  to { background-position: -20% 0; opacity: 0; }
+}
+.time-label-pop {
+  animation: time-label-pop 360ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes time-label-pop {
+  0% { transform: scale(0.86); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .time-pill, .time-pill[data-dir='left'] { transition: none; }
+  .time-pill-glint, .time-label-pop { animation: none; }
+}
+html[data-ui-theme="night"] .time-track {
+  background: rgb(0 0 0 / 0.28);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.45), 0 1px 0 rgb(255 255 255 / 0.05);
+}
+html[data-ui-theme="night"] .time-pill {
+  background: #353b46;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 6px 14px -4px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.1);
+}
+
+/* Question path motion: shared by the Question lab and the live PathCard. */
+.ql-rise { animation: ql-rise 320ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ql-fade { animation: ql-fade 260ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ql-fwd { animation: ql-fwd 340ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+.ql-back { animation: ql-back 340ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+.ql-drop { animation: ql-drop 300ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ql-here::after {
+  content: ''; position: absolute; inset: -4px; border-radius: 9999px;
+  border: 1.5px solid var(--color-sea); opacity: 0;
+  animation: ql-ping 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.ql-breathe { animation: ql-breathe 3.6s ease-in-out infinite; }
+@keyframes ql-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes ql-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ql-fwd { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+@keyframes ql-back { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: none; } }
+@keyframes ql-drop { from { opacity: 0; transform: translateY(-6px); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
+@keyframes ql-ping { 0% { opacity: 0.7; transform: scale(0.6); } 80%, 100% { opacity: 0; transform: scale(1.5); } }
+@keyframes ql-breathe { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 0.9; transform: scale(1.06); } }
+.ql-rail { scrollbar-width: none; }
+.ql-rail::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ql-rise, .ql-fade, .ql-fwd, .ql-back, .ql-drop, .ql-breathe, .ql-here::after { animation: none !important; }
+  .ql-lab *, .ql-scope * { transition-duration: 0ms !important; }
+}
+
+/* Legend scroll line: the thumb leans right a touch until the strip is explored. */
+.legend-line-hint {
+  animation: legend-line-nudge 2.4s cubic-bezier(0.45, 0, 0.25, 1) 1.6s infinite;
+}
+@keyframes legend-line-nudge {
+  0%, 60%, 100% { transform: translateX(0); }
+  30% { transform: translateX(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .legend-line-hint { animation: none; }
+}
+
+/* Expert team (live left panel): specialist colours and motion. */
+:root {
+  --tm-council: #4d6a80;
+  --tm-safety: #6b4f9a;
+  --tm-transport: #2f5e9c;
+  --tm-environment: #2f7650;
+  --tm-planning: #9a3a4c;
+  --tm-housing: #95591f;
+}
+html[data-ui-theme="night"] {
+  --tm-council: #93b3cb;
+  --tm-safety: #b8a0e0;
+  --tm-transport: #8db3ea;
+  --tm-environment: #84c9a0;
+  --tm-planning: #e5939f;
+  --tm-housing: #e2ad74;
+}
+.tm-dot { animation: tm-dot 1s ease-in-out infinite; }
+.tm-bar { height: 3px; animation: tm-bar 900ms ease-in-out infinite; }
+.tm-halo { animation: tm-halo 1.4s ease-out infinite; }
+.tm-talk { animation: tm-talk 1.6s ease-in-out infinite; }
+.tm-run { animation: tm-run 1.1s linear infinite; }
+@keyframes tm-dot { 0%, 100% { opacity: 0.3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-1.5px); } }
+@keyframes tm-bar { 0%, 100% { height: 3px; } 50% { height: 12px; } }
+@keyframes tm-halo { from { opacity: 0.9; transform: scale(0.92); } to { opacity: 0; transform: scale(1.22); } }
+@keyframes tm-talk { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+@keyframes tm-run { from { transform: translateX(-100%); } to { transform: translateX(380%); } }
+@media (prefers-reduced-motion: reduce) {
+  .tm-dot, .tm-bar, .tm-halo, .tm-talk, .tm-run { animation: none !important; }
+  .tm-bar { height: 8px; }
+}
+
+
+/* ------------------------------------------------------------------------
+   Rendering mitigations (html[data-fx]); set in index.html. Safari gets
+   noblur + noanim + nowc + onelayer by default. See src/lib/fx.md.
+   ------------------------------------------------------------------------ */
+
+/* noblur: no backdrop-filter anywhere (WebKit re-composites every blurred
+   layer over the WebGL map each frame); panels go opaque instead. */
+html[data-fx~="noblur"] *,
+html[data-fx~="noblur"] *::before,
+html[data-fx~="noblur"] *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-fx~="noblur"] .bg-paper\/92,
+html[data-fx~="noblur"] .bg-paper\/94,
+html[data-fx~="noblur"] .bg-paper\/95 {
+  background-color: var(--color-paper) !important;
+}
+
+/* noanim: no infinite animations on the map. Only the selected, spoken and
+   newly arriving pins keep their pulse, so a handful of layers animate, not
+   two per pin. */
+html[data-fx~="noanim"] .marker-hit .pulse {
+  display: none;
+}
+html[data-fx~="noanim"] .marker-hit.is-selected .pulse,
+html[data-fx~="noanim"] .marker-hit.is-spoken .pulse,
+html[data-fx~="noanim"] .marker-hit.is-arriving .pulse {
+  display: block;
+}
+html[data-fx~="noanim"] .legend-line-hint,
+html[data-fx~="noanim"] .ql-breathe,
+html[data-fx~="noanim"] .ql-here::after {
+  animation: none !important;
+}
+
+/* nowc: no per-pin will-change. Mapbox gives every marker
+   `will-change: transform`, i.e. one compositing layer per pin (100+). */
+html[data-fx~="nowc"] .mapboxgl-marker,
+html[data-fx~="nowc"] .search-pulse-marker,
+html[data-fx~="nowc"] .lg-scene .lg-layer {
+  will-change: auto !important;
+}
+html[data-fx~="nowc"] .mapboxgl-marker {
+  transition: none !important;
+}
+
+/* onelayer: pins paint into one composited layer above the canvas instead
+   of one layer each. (No `contain: paint`: Mapbox's canvas container is a
+   zero-height box, so paint containment would clip the whole map away.) */
+html[data-fx~="onelayer"] .mapboxgl-canvas-container {
+  transform: translateZ(0);
+  isolation: isolate;
+}
+
+/* noshadow (diagnostic only): pins keep their coloured ring but lose the
+   soft blurred drop shadow. */
+html[data-fx~="noshadow"] .marker-hit .core,
+html[data-fx~="noshadow"] .marker-hit .stack-rim {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ring) 85%, #1c1915) !important;
+}
+html[data-fx~="noshadow"] .marker-hit .stack-badge {
+  box-shadow: 0 0 0 1.5px var(--ring) !important;
+}
+html[data-fx~="noshadow"] .cluster-hit {
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.72) !important;
+}
+
+/* novideo (diagnostic only): gallery clips never play; handled in IssuePhotos.tsx. */

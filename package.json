@@ -1,0 +1,61 @@
+{
+  "name": "citizenry",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Citizenry \u2014 a living map of neighbourhood care across Greater London (prototype).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "start": "tsx server/index.ts",
+    "serve": "npm run build && npm run start",
+    "test": "tsx --test server/*.test.ts",
+    "typecheck:server": "tsc -p tsconfig.server.json"
+  },
+  "dependencies": {
+    "@anam-ai/js-sdk": "^4.29.1",
+    "@deck.gl/core": "^9.4.2",
+    "@deck.gl/extensions": "^9.4.2",
+    "@deck.gl/geo-layers": "^9.4.2",
+    "@deck.gl/layers": "^9.4.2",
+    "@deck.gl/mesh-layers": "^9.4.2",
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/outfit": "^5.3.0",
+    "@loaders.gl/3d-tiles": "^4.5.5",
+    "@loaders.gl/core": "^4.5.5",
+    "@radix-ui/react-slot": "^1.5.0",
+    "@types/three": "^0.170.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "compression": "^1.8.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "lucide-react": "^1.69.0",
+    "mapbox-gl": "^3.34.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-map-gl": "^8.1.3",
+    "supercluster": "^9.1.0",
+    "tailwind-merge": "^3.7.0",
+    "three": "^0.170.0",
+    "tsx": "^4.23.15"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.4",
+    "@types/compression": "^1.8.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "oxlint": "^1.90.0",
+    "tailwindcss": "^4.3.4",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.6"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

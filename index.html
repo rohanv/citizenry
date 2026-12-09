@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Common Ground is a living map of neighbourhood care across Greater London."
+    />
+    <meta name="theme-color" content="#0c0e12" />
+    <title>Citizenry V3 · Legend icons aligned · London</title>
+    <script>
+      try {
+        var path = location.pathname || '';
+        var page = new URLSearchParams(location.search).get('page');
+        if (path.indexOf('animation-lab') !== -1 || page === 'animation-lab') {
+          document.title = 'Citizenry V3 · Animation Lab · Pavements crumble on legend · London';
+        }
+        var t = localStorage.getItem('cg-basemap-light');
+        document.documentElement.dataset.uiTheme =
+          t === 'day' || t === 'night' ? t : 'night';
+      } catch (e) {
+        document.documentElement.dataset.uiTheme = 'night';
+      }
+    </script>
+    <script>
+      // Rendering mitigations ("fx"), see src/lib/fx.md. Safari gets the safe set by
+      // default; ?fx=orig turns everything off, ?fx=orig,noblur adds one back, etc.
+      (function () {
+        try {
+          var SAFE = ['noblur', 'noanim', 'nowc', 'onelayer'];
+          var ua = navigator.userAgent;
+          var safari = /^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(ua);
+          var raw = new URLSearchParams(location.search).get('fx');
+          var list = safari ? SAFE.slice() : [];
+          if (raw !== null) {
+            var asked = raw.split(/[,\s]+/).filter(Boolean);
+            if (asked.indexOf('orig') !== -1) list = [];
+            if (asked.indexOf('safe') !== -1) list = SAFE.slice();
+            asked.forEach(function (f) {
+              if (f !== 'orig' && f !== 'safe' && list.indexOf(f) === -1) list.push(f);
+            });
+          }
+          var root = document.documentElement;
+          root.dataset.fx = list.join(' ');
+          if (safari) root.dataset.safari = '';
+          if (raw !== null) {
+            document.addEventListener('DOMContentLoaded', function () {
+              var tag = document.createElement('div');
+              tag.textContent = 'fx: ' + (list.join(' ') || 'none') + (safari ? ' · Safari' : '');
+              tag.style.cssText = 'position:fixed;left:50%;top:4px;transform:translateX(-50%);z-index:2147483647;font:600 11px/1.6 system-ui;padding:0 8px;border-radius:6px;background:#14171d;color:#f0ebe3;pointer-events:none';
+              document.body.appendChild(tag);
+            });
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

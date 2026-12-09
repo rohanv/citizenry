@@ -1,0 +1,19 @@
+# Render Blueprint: FREE plan, Frankfurt. Secrets are set in the dashboard (sync: false), never committed.
+services:
+  - type: web
+    name: citizenry-demo
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ANAM_API_KEY
+        sync: false
+      - key: VITE_MAPBOX_ACCESS_TOKEN
+        sync: false

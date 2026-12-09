@@ -8,7 +8,7 @@
       name="description"
       content="Common Ground is a living map of neighbourhood care across Greater London."
     />
-    <meta name="theme-color" content="#0c0e12" />
+    <meta name="theme-color" content="#f4f0e8" />
     <title>Citizenry V3 · Legend icons aligned · London</title>
     <script>
       try {
@@ -17,11 +17,11 @@
         if (path.indexOf('animation-lab') !== -1 || page === 'animation-lab') {
           document.title = 'Citizenry V3 · Animation Lab · Pavements crumble on legend · London';
         }
-        var t = localStorage.getItem('cg-basemap-light');
+        var t = localStorage.getItem('cg-basemap-theme');
         document.documentElement.dataset.uiTheme =
-          t === 'day' || t === 'night' ? t : 'night';
+          t === 'day' || t === 'night' ? t : 'day';
       } catch (e) {
-        document.documentElement.dataset.uiTheme = 'night';
+        document.documentElement.dataset.uiTheme = 'day';
       }
     </script>
     <script>

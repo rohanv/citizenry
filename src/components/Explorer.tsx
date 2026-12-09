@@ -244,10 +244,10 @@ export function Explorer({ token, onTokenError }: { token: string; onTokenError:
       // Review links can pin the theme: ?light=day or ?light=night.
       const linked = new URLSearchParams(window.location.search).get('light')
       if (linked === 'day' || linked === 'night') return linked
-      const saved = window.localStorage.getItem('cg-basemap-light')
-      return saved === 'day' || saved === 'night' ? saved : 'night'
+      const saved = window.localStorage.getItem('cg-basemap-theme')
+      return saved === 'day' || saved === 'night' ? saved : 'day'
     } catch {
-      return 'night'
+      return 'day'
     }
   })
 
@@ -257,7 +257,7 @@ export function Explorer({ token, onTokenError }: { token: string; onTokenError:
   useLayoutEffect(() => {
     document.documentElement.dataset.uiTheme = lightPreset
     try {
-      window.localStorage.setItem('cg-basemap-light', lightPreset)
+      window.localStorage.setItem('cg-basemap-theme', lightPreset)
     } catch {
       // Private mode may block storage.
     }
